@@ -1,4 +1,5 @@
 import { GiftIcon, GhostIcon, HeartIcon, PawPrintIcon } from "lucide-react";
+import { Reveal, RevealListItem, StaggerList } from "./reveal";
 
 export function Events() {
   const events = [
@@ -10,18 +11,18 @@ export function Events() {
   return (
     <section className="relative flex h-full w-full items-center justify-center overflow-hidden bg-base-100 py-16 md:py-20">
       <div className="flex h-full w-full max-w-7xl flex-col gap-8 px-6">
-        <div className="flex flex-col gap-2">
+        <Reveal className="flex flex-col gap-2">
           <span className="font-body text-xs font-semibold tracking-wider text-primary">
             MOMENTOS ESPECIALES
           </span>
           <h2 className="font-heading text-4xl font-light text-balance">
             También nos gusta celebrar.
           </h2>
-        </div>
+        </Reveal>
 
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <StaggerList className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {events.map((event) => (
-            <li
+            <RevealListItem
               className="relative flex min-h-72 flex-col overflow-hidden rounded-lg bg-base-200 md:min-h-80"
               key={event.name}
             >
@@ -40,9 +41,9 @@ export function Events() {
               <span className="border-t border-primary/20 px-4 py-3 text-[10px] font-semibold tracking-wider text-primary">
                 PLACEHOLDER · FOTO REAL
               </span>
-            </li>
+            </RevealListItem>
           ))}
-        </ul>
+        </StaggerList>
       </div>
 
       <PawPrintIcon className="absolute right-7 top-10 size-7 rotate-12 text-primary/15" />

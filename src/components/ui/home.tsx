@@ -5,11 +5,12 @@ import {
   StoreIcon,
 } from "lucide-react";
 import { BOOKING_WHATSAPP_URL } from "@/lib/functions";
+import { Reveal } from "./reveal";
 
 export function Home() {
   return (
     <section className="w-full h-full flex pt-28 md:pt-32 pb-10 gap-4 md:flex-row flex-col max-w-7xl">
-      <div className="flex flex-col gap-6 w-full px-6">
+      <Reveal className="flex flex-col gap-6 w-full px-6">
         <div className="flex items-center gap-2 tracking-wider font-body font-semibold text-primary text-xs">
           <span className="h-0.5 rounded-full w-6 bg-primary " />
           MÁS DE 10 AÑOS CUIDANDO PERRITOS
@@ -107,16 +108,20 @@ export function Home() {
 
           <BoneIcon className="fill-neutral/20 size-8 min-w-8 text-neutral/10 absolute -top-12 -right-12" />
         </div>
-      </div>
+      </Reveal>
 
-      <div className="md:flex hidden flex-col gap-4 w-full items-center relative">
+      <Reveal
+        className="md:flex hidden flex-col gap-4 w-full items-center relative"
+        delay={0.12}
+        direction="right"
+      >
         <PawPrintIcon className=" size-8 min-w-8 text-neutral/10 absolute top-16 -left-24" />
 
         <div
           className="h-96 rounded-bl-md rounded-tr-xl
             [clip-path:path('M0_80C0_35_35_0_80_0H365C395_0_415_20_415_50V300C415_345_380_380_335_380H35C15_380_0_365_0_340Z')] w-96 bg-neutral/40"
         />
-      </div>
+      </Reveal>
     </section>
   );
 }

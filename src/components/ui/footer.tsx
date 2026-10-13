@@ -1,6 +1,7 @@
 import { BoneIcon, Music2Icon, PawPrintIcon } from "lucide-react";
 import { FacebookIcon, InstagramIcon } from "./social-icons";
 import { navItems, type NavItem } from "@/lib/functions";
+import { Reveal } from "./reveal";
 
 export function Footer() {
   const contactLinks = [
@@ -11,7 +12,7 @@ export function Footer() {
   ];
   return (
     <footer className="relative w-full overflow-hidden bg-neutral px-6 py-14 text-white">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-10">
+      <Reveal className="mx-auto flex w-full max-w-7xl flex-col gap-10">
         <div className="grid grid-cols-1 gap-9 sm:grid-cols-2 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div className="flex max-w-sm flex-col gap-3">
             <div className="flex items-center gap-2 font-heading text-lg font-light">
@@ -77,7 +78,7 @@ export function Footer() {
         <div className="flex flex-col justify-between gap-3 border-t border-white/10 pt-5 text-[10px] text-white/40 md:flex-row">
           <span>© De Pelos · San Antonio de Padua</span>
         </div>
-      </div>
+      </Reveal>
 
       <BoneIcon className="absolute bottom-16 right-10 size-7 rotate-12 text-secondary/15" />
     </footer>

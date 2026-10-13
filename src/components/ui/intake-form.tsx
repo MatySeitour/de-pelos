@@ -11,6 +11,7 @@ import {
   WHATSAPP_PHONE,
   type IntakeWhatsAppData,
 } from "@/lib/functions";
+import { Reveal } from "./reveal";
 
 type FieldName =
   | "dogName"
@@ -220,7 +221,7 @@ export function IntakeForm() {
   return (
     <section className="relative flex h-full w-full items-center justify-center overflow-hidden bg-base-100 py-16 md:py-20">
       <div className="flex h-full w-full max-w-7xl flex-col gap-8 px-6">
-        <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+        <Reveal className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
           <div className="flex max-w-3xl flex-col gap-2">
             <span className="font-body text-xs font-semibold tracking-wider text-primary">
               FICHA PREVIA · CONOZCAMOS A TU PERRO
@@ -238,20 +239,21 @@ export function IntakeForm() {
             <Clock3Icon className="size-4 text-primary" />
             Completar lleva 2 minutos
           </div>
-        </div>
+        </Reveal>
 
-        <form
-          className="grid gap-8 rounded-lg bg-white p-5 shadow-sm md:grid-cols-2 md:p-8"
-          noValidate
-          onChange={(event) => {
-            const target = event.target as unknown as
-              | HTMLInputElement
-              | HTMLSelectElement
-              | HTMLTextAreaElement;
-            clearFieldError(target.name);
-          }}
-          onSubmit={handleSubmit}
-        >
+        <Reveal className="w-full">
+          <form
+            className="grid gap-8 rounded-lg bg-white p-5 shadow-sm md:grid-cols-2 md:p-8"
+            noValidate
+            onChange={(event) => {
+              const target = event.target as unknown as
+                | HTMLInputElement
+                | HTMLSelectElement
+                | HTMLTextAreaElement;
+              clearFieldError(target.name);
+            }}
+            onSubmit={handleSubmit}
+          >
           <label
             className="pointer-events-none absolute -left-[9999px]"
             aria-hidden="true"
@@ -433,7 +435,8 @@ export function IntakeForm() {
               <ArrowUpRightIcon className="size-4" />
             </button>
           </div>
-        </form>
+          </form>
+        </Reveal>
       </div>
 
       <PawPrintIcon className="absolute right-8 top-10 size-7 text-primary/15" />

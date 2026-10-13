@@ -1,4 +1,5 @@
 import { BoneIcon, PawPrintIcon } from "lucide-react";
+import { Reveal, RevealListItem, StaggerList } from "./reveal";
 
 export function Services() {
   const services = [
@@ -33,7 +34,7 @@ export function Services() {
       className="w-full h-full bg-neutral flex justify-center items-center relative"
     >
       <div className="w-full py-20 h-full max-w-7xl flex flex-col gap-8">
-        <div className="flex items-start justify-center flex-col gap-2 px-6 w-full">
+        <Reveal className="flex items-start justify-center flex-col gap-2 px-6 w-full">
           <span className="tracking-wider font-body font-semibold text-primary text-xs">
             SERVICIOS
           </span>
@@ -53,11 +54,11 @@ export function Services() {
               Cuidado completo
             </div>
           </div>
-        </div>
+        </Reveal>
 
-        <ul className="flex items-center md:flex-row flex-col gap-4 md:px-0 px-6">
+        <StaggerList className="flex items-center md:flex-row flex-col gap-4 md:px-0 px-6">
           {services.map((service, index) => (
-            <li
+            <RevealListItem
               className="rounded-lg flex-col bg-accent/40 justify-between flex min-h-96 relative h-full w-full p-4"
               key={service.name}
             >
@@ -93,9 +94,9 @@ export function Services() {
 
                 <PawPrintIcon className="size-6 min-w-6 text-secondary/30 absolute right-4 top-3" />
               </div>
-            </li>
+            </RevealListItem>
           ))}
-        </ul>
+        </StaggerList>
 
         <BoneIcon className="size-6 min-w-6 text-secondary/30 absolute right-1/2 bottom-2" />
       </div>

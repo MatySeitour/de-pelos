@@ -4,15 +4,23 @@ import {
   ShieldCheckIcon,
   SparklesIcon,
 } from "lucide-react";
+import { Reveal } from "./reveal";
 
 export function Team() {
   return (
     <section className="w-full h-full bg-white py-14 ">
       <div className="w-full h-full justify-center flex items-center py-12 px-6">
         <div className="w-full max-w-7xl justify-center flex items-center md:flex-row flex-col gap-10">
-          <div className="h-64 w-full max-w-96 bg-base-100 rounded-lg" />
+          <Reveal
+            className="h-64 w-full max-w-96 bg-base-100 rounded-lg"
+            direction="left"
+          />
 
-          <div className="flex flex-col gap-4 md:w-1/2 w-full relative">
+          <Reveal
+            className="flex flex-col gap-4 md:w-1/2 w-full relative"
+            delay={0.08}
+            direction="right"
+          >
             <span className="tracking-wider font-body font-semibold text-primary text-xs">
               NUESTRA EXPERIENCIA
             </span>
@@ -46,7 +54,7 @@ export function Team() {
 
             <PawPrintIcon className="size-8 min-w-8 text-base-200 absolute top-0 right-24" />
             <span className="size-24 min-w-24 bg-primary/10 -right-4 absolute -bottom-12 rounded-full" />
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -6,6 +6,7 @@ import {
   SaladIcon,
   ShirtIcon,
 } from "lucide-react";
+import { Reveal, RevealListItem, StaggerList } from "./reveal";
 
 export function Petshop() {
   const products = [
@@ -47,18 +48,18 @@ export function Petshop() {
       className="relative flex h-full w-full items-center justify-center overflow-hidden bg-base-100 py-16 md:py-20"
     >
       <div className="flex h-full w-full max-w-7xl flex-col gap-8 px-6">
-        <div className="flex flex-col gap-2">
+        <Reveal className="flex flex-col gap-2">
           <span className="font-body text-xs font-semibold tracking-wider text-primary">
             01 · COLECCIÓN DESTACADA
           </span>
           <h2 className="font-heading text-4xl font-light text-balance">
             Elegidos para una vida más feliz.
           </h2>
-        </div>
+        </Reveal>
 
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-5">
+        <StaggerList className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-5">
           {products.map((product) => (
-            <li
+            <RevealListItem
               className="overflow-hidden rounded-lg bg-white"
               key={product.name}
             >
@@ -77,9 +78,9 @@ export function Petshop() {
                   {product.detail}
                 </span>
               </div>
-            </li>
+            </RevealListItem>
           ))}
-        </ul>
+        </StaggerList>
       </div>
 
       <PawPrintIcon className="absolute bottom-7 right-8 size-7 text-primary/15" />

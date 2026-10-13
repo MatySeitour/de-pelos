@@ -9,6 +9,7 @@ import {
   XIcon,
 } from "lucide-react";
 import { type MouseEvent, useEffect, useState } from "react";
+import { m } from "motion/react";
 
 export function Navigation() {
   const [isMobileNavigationOpen, setIsMobileNavigationOpen] = useState(false);
@@ -70,7 +71,12 @@ export function Navigation() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-b-neutral/10 bg-base-100">
+    <m.header
+      animate={{ opacity: 1, y: 0 }}
+      className="fixed inset-x-0 top-0 z-50 h-16 border-b border-b-neutral/10 bg-base-100"
+      initial={{ opacity: 0, y: -12 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+    >
       <nav className="flex h-16 items-center justify-between px-6">
         <div className="flex items-center gap-1 font-heading font-light">
           <img
@@ -206,6 +212,6 @@ export function Navigation() {
           </div>
         </div>
       </div>
-    </header>
+    </m.header>
   );
 }

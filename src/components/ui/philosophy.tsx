@@ -7,6 +7,7 @@ import {
   ScanIcon,
   WindIcon,
 } from "lucide-react";
+import { Reveal } from "./reveal";
 
 export function Philosophy() {
   const factors = [
@@ -22,7 +23,10 @@ export function Philosophy() {
       className="relative flex h-full w-full items-center justify-center overflow-hidden bg-neutral py-16 text-white md:py-24"
     >
       <div className="flex h-full w-full max-w-7xl flex-col items-start gap-10 px-6 md:flex-row md:items-center md:justify-between">
-        <div className="relative flex w-full flex-col gap-4 md:max-w-2xl">
+        <Reveal
+          className="relative flex w-full flex-col gap-4 md:max-w-2xl"
+          direction="left"
+        >
           <span className="font-body text-xs font-semibold tracking-wider text-primary">
             NUESTRA FILOSOFÍA
           </span>
@@ -43,9 +47,13 @@ export function Philosophy() {
           </div>
 
           <span className="absolute -right-2 top-16 size-24 rounded-full bg-secondary/10 md:-right-10 md:size-32" />
-        </div>
+        </Reveal>
 
-        <div className="relative flex w-full flex-col gap-2 rounded-lg border border-white/10 bg-white/5 p-6 md:max-w-md">
+        <Reveal
+          className="relative flex w-full flex-col gap-2 rounded-lg border border-white/10 bg-white/5 p-6 md:max-w-md"
+          delay={0.08}
+          direction="right"
+        >
           <h3 className="mb-2 font-heading text-xl font-light">
             Cada turno considera
           </h3>
@@ -61,7 +69,7 @@ export function Philosophy() {
           ))}
 
           <WindIcon className="absolute bottom-4 right-4 size-6 text-secondary/20" />
-        </div>
+        </Reveal>
       </div>
 
       <PawPrintIcon className="absolute bottom-8 left-8 size-7 -rotate-12 text-secondary/10 md:left-1/2" />

@@ -9,6 +9,11 @@ import {
   SparklesIcon,
   WindIcon,
 } from "lucide-react";
+import {
+  Reveal,
+  RevealListItem,
+  StaggerOrderedList,
+} from "./reveal";
 
 export function Process() {
   const steps = [
@@ -24,7 +29,7 @@ export function Process() {
   return (
     <section className="relative flex h-full w-full items-center justify-center overflow-hidden bg-white py-16 md:py-24">
       <div className="flex h-full w-full max-w-7xl flex-col items-center gap-12 px-6">
-        <div className="relative flex max-w-2xl flex-col items-center gap-2 text-center">
+        <Reveal className="relative flex max-w-2xl flex-col items-center gap-2 text-center">
           <span className="font-body text-xs font-semibold tracking-wider text-primary">
             CÓMO TRABAJAMOS
           </span>
@@ -35,11 +40,11 @@ export function Process() {
             Siete pasos claros, siempre ajustados a la comodidad de tu mascota.
           </p>
           <span className="absolute -right-8 -top-4 size-20 rounded-full bg-primary/10" />
-        </div>
+        </Reveal>
 
-        <ol className="grid w-full grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 md:grid-cols-7 md:gap-2">
+        <StaggerOrderedList className="grid w-full grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 md:grid-cols-7 md:gap-2">
           {steps.map((step, index) => (
-            <li className="relative flex flex-col items-center gap-3" key={step.name}>
+            <RevealListItem className="relative flex flex-col items-center gap-3" key={step.name}>
               {index < steps.length - 1 && (
                 <span className="absolute left-[65%] top-7 hidden h-px w-[70%] bg-secondary/50 md:block" />
               )}
@@ -59,9 +64,9 @@ export function Process() {
               <span className="text-center text-xs font-medium text-neutral/75">
                 {step.name}
               </span>
-            </li>
+            </RevealListItem>
           ))}
-        </ol>
+        </StaggerOrderedList>
       </div>
 
       <DropletsIcon className="absolute left-8 top-24 size-7 text-primary/20" />

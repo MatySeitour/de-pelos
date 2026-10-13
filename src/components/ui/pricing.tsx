@@ -1,4 +1,5 @@
 import { InfoIcon, PawPrintIcon } from "lucide-react";
+import { Reveal, RevealListItem, StaggerList } from "./reveal";
 
 export function Pricing() {
   const prices = [
@@ -18,7 +19,7 @@ export function Pricing() {
       className="relative flex h-full w-full items-center justify-center overflow-hidden bg-base-100 py-16 md:py-20"
     >
       <div className="flex h-full w-full max-w-7xl flex-col items-center gap-8 px-6">
-        <div className="flex max-w-2xl flex-col items-center gap-2 text-center">
+        <Reveal className="flex max-w-2xl flex-col items-center gap-2 text-center">
           <span className="font-body text-xs font-semibold tracking-wider text-primary">
             PRECIOS ORIENTATIVOS
           </span>
@@ -28,11 +29,11 @@ export function Pricing() {
           <p className="text-sm text-neutral/60">
             El presupuesto final se adapta al trabajo que necesita cada perrito.
           </p>
-        </div>
+        </Reveal>
 
-        <ul className="grid w-full grid-cols-1 gap-4 md:grid-cols-3">
+        <StaggerList className="grid w-full grid-cols-1 gap-4 md:grid-cols-3">
           {prices.map((price) => (
-            <li
+            <RevealListItem
               className={`overflow-hidden rounded-lg border border-secondary/40 p-3 ${
                 price.featured ? "bg-neutral text-white" : "bg-white"
               }`}
@@ -60,15 +61,15 @@ export function Pricing() {
                   {price.note}
                 </span>
               </div>
-            </li>
+            </RevealListItem>
           ))}
-        </ul>
+        </StaggerList>
 
-        <div className="flex max-w-3xl items-start gap-2 text-center text-xs text-neutral/55">
+        <Reveal className="flex max-w-3xl items-start gap-2 text-center text-xs text-neutral/55">
           <InfoIcon className="mt-0.5 size-4 min-w-4 text-primary" />
           El valor puede variar según tamaño, pelaje, estado del manto,
           comportamiento y trabajo necesario.
-        </div>
+        </Reveal>
       </div>
 
       <span className="absolute right-10 top-14 size-20 rounded-full bg-primary/10" />

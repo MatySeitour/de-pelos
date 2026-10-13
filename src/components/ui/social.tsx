@@ -5,6 +5,7 @@ import {
   SparklesIcon,
 } from "lucide-react";
 import { FacebookIcon, InstagramIcon } from "./social-icons";
+import { Reveal } from "./reveal";
 
 export function Social() {
   const platforms = [
@@ -27,7 +28,7 @@ export function Social() {
 
   return (
     <section className="w-full bg-base-100 px-6 py-12 md:py-14">
-      <div className="relative mx-auto flex w-full max-w-7xl flex-col justify-between gap-7 overflow-hidden rounded-lg bg-accent p-6 text-white md:flex-row md:items-center md:p-10">
+      <Reveal className="relative mx-auto flex w-full max-w-7xl flex-col justify-between gap-7 overflow-hidden rounded-lg bg-accent p-6 text-white md:flex-row md:items-center md:p-10">
         <div className="relative z-10 flex max-w-2xl flex-col gap-2">
           <span className="text-xs font-semibold tracking-wider text-white/70">
             SEGUÍ EL DÍA A DÍA DE DE PELOS
@@ -61,7 +62,7 @@ export function Social() {
 
         <PawPrintIcon className="absolute -bottom-3 left-1/2 size-20 rotate-12 text-white/10" />
         <SparklesIcon className="absolute right-4 top-4 size-7 text-white/20" />
-      </div>
+      </Reveal>
     </section>
   );
 }
