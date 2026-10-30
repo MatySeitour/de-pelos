@@ -44,9 +44,14 @@ export function Carefoul() {
 
         <div className="flex items-center md:flex-row flex-col gap-4 w-full">
           <Reveal
-            className="w-full min-h-72 max-w-md rounded-lg h-full bg-secondary/40 p-6 flex items-end justify-center"
+            className="w-full min-h-72 max-w-md rounded-lg h-full relative p-6 flex items-end justify-center"
             direction="left"
           >
+            <img
+              alt="baño"
+              src="/proceso/deslanado.webp"
+              className="absolute size-full top-0 left-0 object-cover rounded-lg"
+            />
             <div className=" rounded-lg gap-2 flex flex-col bg-neutral/80 p-4 relative">
               <span className="text-xs text-secondary font-medium">
                 BAÑO CON PROPÓSITO

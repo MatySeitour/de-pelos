@@ -9,7 +9,7 @@ export function Services() {
       description:
         "Una experiencia tranquila, cuidada y adaptada a cada manto.",
       tags: ["baño", "secado", "cepillado"],
-      imageURL: "/",
+      imageURL: "/proceso/baño.webp",
     },
     {
       name: "Estilo",
@@ -17,14 +17,14 @@ export function Services() {
       description:
         "Forma, comodidad y una terminación que respeta su personalidad.",
       tags: ["corte", "tijera", "máquina"],
-      imageURL: "/",
+      imageURL: "/proceso/corte.webp",
     },
     {
       name: "Detalles",
       title: "Detalles finales",
       description: "El toque final que completa la transformación.",
       tags: ["perfume", "accesorios", "foto"],
-      imageURL: "/",
+      imageURL: "/home/pedrito.webp",
     },
   ];
 
@@ -59,9 +59,14 @@ export function Services() {
         <StaggerList className="flex items-center md:flex-row flex-col gap-4 md:px-0 px-6">
           {services.map((service, index) => (
             <RevealListItem
-              className="rounded-lg flex-col bg-accent/40 justify-between flex min-h-96 relative h-full w-full p-4"
+              className="rounded-lg flex-col justify-between flex min-h-96 relative h-full w-full p-4"
               key={service.name}
             >
+              <img
+                alt="baño"
+                src={service.imageURL}
+                className="absolute w-lg h-96 top-0 left-0 object-cover rounded-lg"
+              />
               <div className="rounded-sm gap-1.5 uppercase w-fit text-white/70 font-body font-light text-xs bg-neutral/80 py-1.5 px-3 flex items-center justify-center">
                 0{index + 1}
                 <span className="size-0.5 rounded-full bg-white" />

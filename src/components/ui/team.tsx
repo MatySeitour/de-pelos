@@ -11,10 +11,13 @@ export function Team() {
     <section className="w-full h-full bg-white py-14 ">
       <div className="w-full h-full justify-center flex items-center py-12 px-6">
         <div className="w-full max-w-7xl justify-center flex items-center md:flex-row flex-col gap-10">
-          <Reveal
-            className="h-64 w-full max-w-96 bg-base-100 rounded-lg"
-            direction="left"
-          />
+          <Reveal className="h-64 w-full max-w-72  rounded-lg" direction="left">
+            <img
+              alt="logo de de pelos"
+              className="size-full object-cover min-w-full"
+              src="/de-pelos-logo.webp"
+            />
+          </Reveal>
 
           <Reveal
             className="flex flex-col gap-4 md:w-1/2 w-full relative"

@@ -4,8 +4,119 @@ import {
   PawPrintIcon,
   StoreIcon,
 } from "lucide-react";
+import { m, useMotionValue, useSpring, useTransform } from "motion/react";
+import type { PointerEvent } from "react";
 import { BOOKING_WHATSAPP_URL } from "@/lib/functions";
 import { Reveal } from "./reveal";
+
+const portraitSpring = { damping: 20, stiffness: 220, mass: 0.55 };
+
+type DogPortraitProps = {
+  alt: string;
+  className: string;
+  delay: number;
+  initialRotate: number;
+  src: string;
+};
+
+function DogPortrait({ alt, className, initialRotate, src }: DogPortraitProps) {
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const rotateX = useSpring(
+    useTransform(pointerY, [-0.5, 0.5], [6, -6]),
+    portraitSpring,
+  );
+  const rotateY = useSpring(
+    useTransform(pointerX, [-0.5, 0.5], [-7, 7]),
+    portraitSpring,
+  );
+
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+
+    pointerX.set((event.clientX - bounds.left) / bounds.width - 0.5);
+    pointerY.set((event.clientY - bounds.top) / bounds.height - 0.5);
+  };
+
+  const resetTilt = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
+  return (
+    <m.figure
+      animate={{ opacity: 1, rotate: initialRotate, scale: 1, y: 0 }}
+      aria-label={`${alt}. Podés mover esta foto con el mouse.`}
+      className={`group absolute m-0 cursor-grab touch-pan-y overflow-hidden rounded-[1.75rem] border-4 border-white bg-base-200 shadow-[0_18px_50px_rgba(46,27,19,0.18)] outline-none active:cursor-grabbing ${className}`}
+      drag
+      dragElastic={0.12}
+      dragSnapToOrigin
+      initial={{ opacity: 0, rotate: initialRotate * 1.8, scale: 0.82, y: 34 }}
+      onPointerLeave={resetTilt}
+      onPointerMove={handlePointerMove}
+      onPointerUp={resetTilt}
+      role="group"
+      style={{ rotateX, rotateY, transformPerspective: 900 }}
+      tabIndex={0}
+      transition={{
+        duration: 0.72,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      whileFocus={{ rotate: 0, scale: 1.055, zIndex: 30 }}
+      whileHover={{ rotate: 0, scale: 1.055, zIndex: 30 }}
+      whileTap={{ scale: 1.025 }}
+    >
+      <img
+        alt={alt}
+        className="h-full w-full select-none object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+        draggable={false}
+        src={src}
+      />
+    </m.figure>
+  );
+}
+
+function DogPortraitCollage() {
+  return (
+    <div className="relative h-88 w-full max-w-100 perspective:900px md:h-120 md:max-w-136">
+      <div className="absolute left-[12%] top-[4%] h-32 w-28 rounded-full bg-primary/15 blur-2xl md:h-48 md:w-48" />
+      <div className="absolute bottom-[4%] right-[8%] h-36 w-36 rounded-full bg-info/20 blur-2xl md:h-52 md:w-52" />
+
+      <DogPortrait
+        alt="Caniche color apricot recién peluqueado"
+        className="left-[6%] top-[4%] z-10 h-42 w-34 md:left-[4%] md:top-[5%] md:h-62 md:w-48"
+        delay={0.18}
+        initialRotate={-6}
+        src="/home/pedrito.webp"
+      />
+
+      <DogPortrait
+        alt="Perro salchicha negro y marrón recién peluqueado"
+        className="right-[5%] top-[21%] z-20 h-54 w-44 md:right-[3%] md:top-[18%] md:h-78 md:w-60"
+        delay={0.32}
+        initialRotate={4}
+        src="/home/roco-javier.webp"
+      />
+
+      <DogPortrait
+        alt="Perro blanco de pelo suave recién peluqueado"
+        className="bottom-[1%] left-[15%] z-30 h-46 w-38 md:bottom-[2%] md:left-[16%] md:h-66 md:w-52"
+        delay={0.46}
+        initialRotate={-2}
+        src="/home/poke.webp"
+      />
+
+      <m.div
+        animate={{ opacity: 1, scale: 1, rotate: 10 }}
+        className="absolute right-[3%] top-[6%] flex size-12 items-center justify-center rounded-full border border-primary/20 bg-base-100 text-primary shadow-sm md:right-[12%] md:size-16"
+        initial={{ opacity: 0, scale: 0.4, rotate: -20 }}
+        transition={{ duration: 0.55, ease: "backOut" }}
+      >
+        <PawPrintIcon className="size-5 fill-primary/15 md:size-7" />
+      </m.div>
+    </div>
+  );
+}
 
 export function Home() {
   return (
@@ -54,10 +165,7 @@ export function Home() {
         <div className="md:hidden flex flex-col gap-4 w-full items-center relative">
           <PawPrintIcon className=" size-8 min-w-8 text-neutral/10 hidden md:absolute top-16 -left-24" />
 
-          <div
-            className="h-96 rounded-bl-md rounded-tr-xl
-            [clip-path:path('M0_80C0_35_35_0_80_0H365C395_0_415_20_415_50V300C415_345_380_380_335_380H35C15_380_0_365_0_340Z')] w-full max-w-96 bg-neutral/40"
-          />
+          <DogPortraitCollage />
         </div>
 
         <div className="flex items-center gap-2 relative md:flex-row flex-col">
@@ -117,10 +225,7 @@ export function Home() {
       >
         <PawPrintIcon className=" size-8 min-w-8 text-neutral/10 absolute top-16 -left-24" />
 
-        <div
-          className="h-96 rounded-bl-md rounded-tr-xl
-            [clip-path:path('M0_80C0_35_35_0_80_0H365C395_0_415_20_415_50V300C415_345_380_380_335_380H35C15_380_0_365_0_340Z')] w-96 bg-neutral/40"
-        />
+        <DogPortraitCollage />
       </Reveal>
     </section>
   );
